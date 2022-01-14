@@ -4,9 +4,9 @@ export interface MailConfigInterface {
      */
     type?: string;
     /**
-     * @default '587'
+     * @default 587
      */
-    port?: string;
+    port?: number;
 
     host: string;
 
