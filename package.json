@@ -9,7 +9,7 @@
         "watch": "npm run build -- --watch",
         "lint": "eslint 'src/**/*'",
         "assets": "cp -Rf ./node_modules/firebase-mail-template/src/assets/ ./lib/assets",
-        "postinstall": "assets"
+        "postinstall": "npm run assets"
     },
     "engines": {
         "node": "16"
