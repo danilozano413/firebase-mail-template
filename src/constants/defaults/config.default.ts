@@ -6,7 +6,7 @@ export const ConfigDefault: Partial<ConfigInterface> = {
     mail: MailConfigDefault,
     app: AppConfigDefault,
     template: {
-        path: 'assets/template',
+        path: 'assets/templates',
         mail: 'mail'
     }
 };

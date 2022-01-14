@@ -1,4 +1,4 @@
-import { ConfigInterface, ProfileInterface } from '../interfaces';
+import { AppConfigInterface, ConfigInterface, ProfileInterface } from '../interfaces';
 
 const Profile: Required<ProfileInterface> = {
     name: null,
@@ -10,6 +10,11 @@ const Profile: Required<ProfileInterface> = {
     social: {}
 };
 
+export const AppConfig: Required<AppConfigInterface> = {
+    color: null,
+    ...Object.assign({}, Profile)
+};
+
 export const Config: Required<ConfigInterface> = {
     mail: {
         email: null,
@@ -18,7 +23,7 @@ export const Config: Required<ConfigInterface> = {
         port: null,
         type: null
     },
-    app: Object.assign({}, Profile),
+    app: AppConfig,
     admin: Object.assign({}, Profile),
     company: Object.assign({}, Profile),
     template: {

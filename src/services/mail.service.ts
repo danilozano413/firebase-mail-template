@@ -6,12 +6,13 @@ import * as SMTPConnection from 'nodemailer/lib/smtp-connection';
 
 import { renderMailTemplate } from './template.service';
 import { getConfig } from './config.service';
+import { ConfigInterface } from '..';
 
 /**
  * @return {Mail} Returns a mail transport object by env mailing options
  */
-export const getMailTransport = () => {
-    const config = getConfig();
+export const getMailTransport = (config: Partial<ConfigInterface>) => {
+    config = getConfig(config);
 
     // https://myaccount.google.com/lesssecureapps https://g.co/allowaccess
     // firebase functions:config:set gmail.email="senderEmail@gmail.com" gmail.password="yourPassword"
@@ -30,12 +31,13 @@ export const getMailTransport = () => {
             ciphers: 'SSLv3'
         }
     };
-    // functions.logger.log(`get mail options`, mailOptions);
+
     if (
         !mailOptions?.host ||
         mailOptions?.auth?.user ||
         (mailOptions?.auth as unknown as SMTPConnection.AuthenticationTypeLogin)?.pass
     ) {
+        console.error('SMTP not configured');
         throw { message: 'SMTP not configured' };
     }
 
@@ -43,12 +45,13 @@ export const getMailTransport = () => {
     return mailTransport;
 };
 
-export const sendMail = async (options?: any) => {
-    // render template
-    const template = await renderMailTemplate(options?.data);
-    const config = getConfig();
+export const sendMail = async (options?: any, config?: Partial<ConfigInterface>) => {
+    config = getConfig(config);
 
-    const mailTransport = getMailTransport();
+    // render template
+    const template = await renderMailTemplate(options?.data, config);
+
+    const mailTransport = getMailTransport(config);
     const mailOptions: Mail.Options = {
         from: `${config.app.name} <${config.mail?.email}>`,
         to: config.admin?.email,
@@ -61,6 +64,7 @@ export const sendMail = async (options?: any) => {
         // html: template
     };
 
+    console.log('Send email by nodemailer');
     await mailTransport.sendMail(mailOptions);
 
     return template;
