@@ -9,13 +9,12 @@
         "watch": "npm run build -- --watch",
         "lint": "eslint 'src/**/*'",
         "assets": "copy-files-from-to",
-        "postinstall": "npm run assets",
         "prepare": "npm run assets"
     },
     "copyFiles": [
         {
             "from": "node_modules/firebase-mail-template/src/assets/*",
-            "to": "assets/vendor/firebase-mail-template"
+            "to": "src/assets/vendor/firebase-mail-template"
         }
     ],
     "engines": {
