@@ -1,0 +1,1 @@
+{"version":3,"file":"social.interface.d.ts","sourceRoot":"","sources":["../../src/interfaces/social.interface.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,eAAgB,SAAQ,MAAM,CAAC,MAAM,EAAE,mBAAmB,CAAC;CAAG;AAE/E,MAAM,WAAW,mBAAmB;IAChC,IAAI,EAAE,MAAM,CAAC;IACb,GAAG,EAAE,MAAM,CAAC;IACZ,IAAI,EAAE,MAAM,CAAC;CAChB"}

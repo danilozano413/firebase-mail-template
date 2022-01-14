@@ -1,0 +1,3 @@
+import { ConfigInterface } from '../interfaces';
+export declare const Config: Required<ConfigInterface>;
+//# sourceMappingURL=config.d.ts.map
