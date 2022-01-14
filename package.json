@@ -8,9 +8,16 @@
         "build": "tsc",
         "watch": "npm run build -- --watch",
         "lint": "eslint 'src/**/*'",
-        "assets": "cp -Rf ./node_modules/firebase-mail-template/src/assets/ ./lib/assets",
-        "postinstall": "npm run assets"
+        "assets": "copy-files-from-to",
+        "postinstall": "npm run assets",
+        "prepare": "npm run assets"
     },
+    "copyFiles": [
+        {
+            "from": "node_modules/firebase-mail-template/src/assets/*",
+            "to": "assets/vendor/firebase-mail-template"
+        }
+    ],
     "engines": {
         "node": "16"
     },
@@ -41,6 +48,7 @@
     "devDependencies": {
         "@typescript-eslint/eslint-plugin": "^4.33.0",
         "@typescript-eslint/parser": "^4.33.0",
+        "copy-files-from-to": "^3.2.2",
         "eslint": "^7.32.0",
         "eslint-plugin-import": "^2.25.4",
         "firebase-functions-test": "^0.2.3",
