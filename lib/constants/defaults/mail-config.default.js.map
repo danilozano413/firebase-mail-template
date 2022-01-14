@@ -1,0 +1,1 @@
+{"version":3,"file":"mail-config.default.js","sourceRoot":"","sources":["../../../src/constants/defaults/mail-config.default.ts"],"names":[],"mappings":";;;AAEa,QAAA,iBAAiB,GAAwB;IAClD,KAAK,EAAE,IAAI;IACX,IAAI,EAAE,IAAI;IACV,QAAQ,EAAE,IAAI;IACd,IAAI,EAAE,GAAG;IACT,IAAI,EAAE,MAAM;CACf,CAAC"}
