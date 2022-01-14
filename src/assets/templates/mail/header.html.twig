@@ -21,11 +21,11 @@
 												<td style="padding-right: 0px;padding-left: 0px;" align="center">
 													{% if logo is defined and logo is not null %}
 
-														<img align="center" border="0" src="{{ logo }}" alt="app logo" title="App logo" style="outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: inline-block !important;border: none;height: auto;float: none;width: 29%;max-width: 168.2px;" width="168.2"/>
+														<img align="center" border="0" src="{{ config.app.logo }}" alt="app logo" title="App logo" style="outline: none;text-decoration: none;-ms-interpolation-mode: bicubic;clear: both;display: inline-block !important;border: none;height: auto;float: none;width: 29%;max-width: 168.2px;" width="168.2"/>
 													{% else %}
 														<div style="line-height: 140%; text-align: left; word-wrap: break-word;">
 															<p style="font-size: 14px; line-height: 140%; text-align: center;">
-																<span style="font-size: 28px; line-height: 39.2px; color: {{ color }}; font-family: Lato, sans-serif;">{{ name }}
+																<span style="font-size: 28px; line-height: 39.2px; color: {{ config.app.color }}; font-family: Lato, sans-serif;">{{ config.app.name }}
 																</span>
 															</p>
 														</div>

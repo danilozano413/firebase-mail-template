@@ -8,8 +8,7 @@
         "build": "tsc",
         "watch": "npm run build -- --watch",
         "lint": "eslint 'src/**/*'",
-        "assets": "copy-files-from-to",
-        "prepare": "npm run assets"
+        "assets": "copy-files-from-to"
     },
     "copyFiles": [
         {

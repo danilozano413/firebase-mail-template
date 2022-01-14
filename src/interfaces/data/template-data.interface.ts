@@ -18,8 +18,11 @@ export interface TemplateDataInterface {
     image?: string;
 
     action?: {
+        title?: string;
         description?: string;
-        url?: string;
+
+        url: string;
+        name: string;
     };
 
     config: ConfigInterface;
