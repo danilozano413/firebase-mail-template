@@ -3,14 +3,14 @@ import { twig } from 'twig';
 import { TemplateDataInterface } from '../interfaces/data/template-data.interface';
 import { getConfig } from './config.service';
 
-export const renderMailTemplate = async (data: TemplateDataInterface) => {
+export const renderMailTemplate = async (data?: TemplateDataInterface) => {
     const config = getConfig();
 
     const template = path.join(__dirname, '..', config.template.path, config.template.mail, 'index.html.twig');
 
     data = {
-        ...data,
-        title: data.title || config.app.name,
+        ...(data || {}),
+        title: data?.title || config.app.name,
         config
     };
 
