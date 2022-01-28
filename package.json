@@ -49,6 +49,8 @@
         "twig": "^1.15.4"
     },
     "devDependencies": {
+        "@types/nodemailer": "^6.4.4",
+        "@types/twig": "^1.12.8",
         "@typescript-eslint/eslint-plugin": "^4.33.0",
         "@typescript-eslint/parser": "^4.33.0",
         "copy-files-from-to": "^3.2.2",
