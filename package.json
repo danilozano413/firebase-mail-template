@@ -1,6 +1,6 @@
 {
     "name": "firebase-mail-template",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "description": "Adds mailing with twig templates and some optional config to personalize with Firebase",
     "files": [
         "lib"

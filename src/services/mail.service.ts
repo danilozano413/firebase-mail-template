@@ -34,8 +34,8 @@ export const getMailTransport = (config: Partial<ConfigInterface>) => {
 
     if (
         !mailOptions?.host ||
-        mailOptions?.auth?.user ||
-        (mailOptions?.auth as unknown as SMTPConnection.AuthenticationTypeLogin)?.pass
+        !mailOptions?.auth?.user ||
+        !(mailOptions?.auth as unknown as SMTPConnection.AuthenticationTypeLogin)?.pass
     ) {
         console.error('SMTP not configured');
         throw { message: 'SMTP not configured' };
