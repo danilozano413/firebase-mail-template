@@ -69,9 +69,9 @@ export const sendMail = async (options?: any, config?: Partial<ConfigInterface>)
         ...options,
 
         subject: `${options?.subject || options?.data?.title} | ${config?.app?.name} `,
-        text: `${config?.app?.name} | ${options?.text || options?.subject || options?.data?.title}`
+        text: `${config?.app?.name} | ${options?.text || options?.subject || options?.data?.title}`,
 
-        // html: template
+        html: template
     };
 
     console.log('Send email by nodemailer');
