@@ -8,6 +8,11 @@ export interface MailConfigInterface {
      */
     port?: number;
 
+    /**
+     * @defaukt false
+     */
+    secure?: boolean;
+
     host: string;
 
     email: string;

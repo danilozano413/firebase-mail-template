@@ -19,18 +19,28 @@ export const getMailTransport = (config: Partial<ConfigInterface>) => {
     const mailOptions: SMTPTransport.Options = {
         service: config?.mail?.type || 'SMTP',
         host: config?.mail?.host,
-        port: config?.mail?.port,
-        secure: true,
+        port: config?.mail?.port || 587,
         auth: {
             type: 'login',
             user: config?.mail?.email,
             pass: config?.mail?.password
         },
-        requireTLS: true,
+
+        secure: true,
+        ignoreTLS: true,
         tls: {
-            ciphers: 'SSLv3'
+            //  ciphers: 'SSLv3'
+            rejectUnauthorized: false
         }
     };
+
+    if (config?.mail?.secure) {
+        mailOptions.secure = true;
+        mailOptions.ignoreTLS = false;
+        mailOptions.requireTLS = true;
+        mailOptions.opportunisticTLS = true;
+        mailOptions.tls = { ciphers: 'SSLv3' };
+    }
 
     if (
         !mailOptions?.host ||
@@ -65,7 +75,10 @@ export const sendMail = async (options?: any, config?: Partial<ConfigInterface>)
     };
 
     console.log('Send email by nodemailer');
-    await mailTransport.sendMail(mailOptions);
+    await mailTransport.sendMail(mailOptions).catch((error) => {
+        console.error('Error on send nodemail', error);
+        throw error;
+    });
 
     return template;
 };

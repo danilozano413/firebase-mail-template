@@ -7,6 +7,10 @@ export interface MailConfigInterface {
      * @default 587
      */
     port?: number;
+    /**
+     * @defaukt false
+     */
+    secure?: boolean;
     host: string;
     email: string;
     password: string;
