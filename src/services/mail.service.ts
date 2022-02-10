@@ -17,10 +17,10 @@ export const getMailTransport = (config: Partial<ConfigInterface>) => {
     // https://myaccount.google.com/lesssecureapps https://g.co/allowaccess
     // firebase functions:config:set gmail.email="senderEmail@gmail.com" gmail.password="yourPassword"
     const mailOptions: SMTPTransport.Options = {
-        service: 'SMTP',
+        service: config?.mail?.type || 'SMTP',
         host: config?.mail?.host,
         port: config?.mail?.port,
-        secure: false,
+        secure: true,
         auth: {
             type: 'login',
             user: config?.mail?.email,
