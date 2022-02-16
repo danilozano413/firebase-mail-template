@@ -23,5 +23,7 @@
     },
     "compileOnSave": true,
     "include": ["src", "src/assets/**/*"],
-    "strictNullChecks": false
+    "exclude": [],
+    "strictNullChecks": false,
+    "hooks": ["copy-files"]
 }

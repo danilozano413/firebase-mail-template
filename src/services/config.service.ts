@@ -13,20 +13,26 @@ export const getConfig = (userConfig: Partial<ConfigInterface> = {}): Required<C
     const defaultConfig = getDefaultConfig();
     const envConfig = getEnvConfig();
 
-    const config: any = Config;
+    const config: Partial<ConfigInterface> | any = Config;
     for (const section in config) {
         for (const key in (config as any)[section]) {
             config[section][key] =
                 getItemSectionKeyValue(userConfig, section, key) ||
                 getItemSectionKeyValue(envConfig, section, key) ||
                 getItemSectionKeyValue(defaultConfig, section, key);
-            // console.log(`Config ${section} ${key} -> ${config[section][key]}`);
-            // console.log(`user config ${getItemSectionKeyValue(userConfig || {}, section, key)}`);
-            // console.log(`env config ${getItemSectionKeyValue(envConfig || {}, section, key)}`);
-            // console.log(`default config ${getItemSectionKeyValue(defaultConfig || {}, section, key)}`);
         }
     }
 
+    // set user custom config
+    for (const section in userConfig) {
+        if (config[section] === undefined) {
+            config[section] = {};
+        }
+        for (const key in (userConfig as any)[section]) {
+            config[section][key] =
+                getItemSectionKeyValue(config, section, key) || getItemSectionKeyValue(userConfig, section, key);
+        }
+    }
     return config;
 };
 
