@@ -74,7 +74,7 @@ export const sendMail = async (options?: any, config?: Partial<ConfigInterface>)
         html: template
     };
 
-    console.log('Send email by nodemailer');
+    console.log('Send email by nodemailer to ' + mailOptions.to);
     await mailTransport.sendMail(mailOptions).catch((error) => {
         console.error('Error on send nodemail', error);
         throw error;
