@@ -9,7 +9,7 @@ export interface MailConfigInterface {
     port?: number;
 
     /**
-     * @defaukt false
+     * @default false
      */
     secure?: boolean;
 

@@ -33,6 +33,7 @@ module.exports = {
     "no-irregular-whitespace": ["warn"],
     "@typescript-eslint/no-inferrable-types" : ["warn"],
     "@typescript-eslint/no-var-requires": ["warn"],
-    "no-prototype-builtins": ["warn"]
+    "no-prototype-builtins": ["warn"],
+    "@typescript-eslint/no-empty-interface": ["warn"]
   },
 };

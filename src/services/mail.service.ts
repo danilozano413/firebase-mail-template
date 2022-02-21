@@ -1,4 +1,4 @@
-import { createTransport } from 'nodemailer';
+import { createTransport, Transporter } from 'nodemailer';
 
 import * as Mail from 'nodemailer/lib/mailer';
 import * as SMTPTransport from 'nodemailer/lib/smtp-transport';
@@ -11,7 +11,7 @@ import { ConfigInterface } from '..';
 /**
  * @return {Mail} Returns a mail transport object by env mailing options
  */
-export const getMailTransport = (config: Partial<ConfigInterface>) => {
+export const getMailTransport = (config: Partial<ConfigInterface>): Transporter<SMTPTransport.SentMessageInfo> => {
     config = getConfig(config);
 
     // https://myaccount.google.com/lesssecureapps https://g.co/allowaccess
@@ -55,7 +55,10 @@ export const getMailTransport = (config: Partial<ConfigInterface>) => {
     return mailTransport;
 };
 
-export const sendMail = async (options?: any, config?: Partial<ConfigInterface>) => {
+export const sendMail = async (
+    options?: Partial<Mail.Options> | any,
+    config?: Partial<ConfigInterface>
+): Promise<string> => {
     config = getConfig(config);
 
     // render template
