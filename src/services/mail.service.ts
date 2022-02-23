@@ -62,7 +62,10 @@ export const sendMail = async (
     config = getConfig(config);
 
     // render template
-    const template = await renderMailTemplate(options?.data, config);
+    const template = await renderMailTemplate(options?.data, config).catch((error) => {
+        console.error('Error on render template', options?.data);
+        throw error;
+    });
 
     const mailTransport = getMailTransport(config);
     const mailOptions: Mail.Options = {
