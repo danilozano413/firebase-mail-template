@@ -1,90 +1,88 @@
-import { createTransport, Transporter } from 'nodemailer';
-
-import * as Mail from 'nodemailer/lib/mailer';
-import * as SMTPTransport from 'nodemailer/lib/smtp-transport';
-import * as SMTPConnection from 'nodemailer/lib/smtp-connection';
+import { createTransport, SendMailOptions, Transporter } from 'nodemailer';
+import type SMTPTransport from 'nodemailer/lib/smtp-transport';
 
 import { renderMailTemplate } from './template.service';
 import { getConfig } from './config.service';
-import { ConfigInterface } from '..';
+import { ConfigInterface, TemplateDataInterface } from '../interfaces';
+
+export interface SendMailOptionsInterface extends SendMailOptions {
+    /** Data of the template (title, description, image, action...). */
+    data?: Partial<TemplateDataInterface>;
+}
+
+export interface SendMailResultInterface {
+    /** Rendered HTML of the email. */
+    html: string;
+    /** What the SMTP server answered (message id, accepted and rejected recipients). */
+    info: SMTPTransport.SentMessageInfo;
+}
+
+export class MailConfigError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = 'MailConfigError';
+    }
+}
 
 /**
- * @return {Mail} Returns a mail transport object by env mailing options
+ * SMTP options of the config. The connection is always encrypted and the certificate checked: implicit TLS when
+ * `secure` (port 465 by default), otherwise STARTTLS is required (port 587).
  */
-export const getMailTransport = (config: Partial<ConfigInterface>): Transporter<SMTPTransport.SentMessageInfo> => {
-    config = getConfig(config);
+export const getTransportOptions = (config: Partial<ConfigInterface>): SMTPTransport.Options => {
+    const { mail } = getConfig(config);
 
-    // https://myaccount.google.com/lesssecureapps https://g.co/allowaccess
-    // firebase functions:config:set gmail.email="senderEmail@gmail.com" gmail.password="yourPassword"
-    const mailOptions: SMTPTransport.Options = {
-        service: config?.mail?.type || 'SMTP',
-        host: config?.mail?.host,
-        port: config?.mail?.port || 587,
-        auth: {
-            type: 'login',
-            user: config?.mail?.email,
-            pass: config?.mail?.password
-        },
+    if (!(mail.type || mail.host) || !mail.email || !mail.password) {
+        throw new MailConfigError('SMTP not configured: host, email and password are needed');
+    }
 
-        secure: true,
-        ignoreTLS: true,
-        tls: {
-            //  ciphers: 'SSLv3'
-            rejectUnauthorized: false
-        }
+    const port = Number(mail.port) || 587;
+    const secure = mail.secure ?? port === 465;
+    const options: SMTPTransport.Options = {
+        host: mail.host || undefined,
+        port,
+        secure,
+        requireTLS: !secure && mail.requireTLS !== false,
+        auth: { user: mail.email, pass: mail.password },
+        ...(mail.tls ? { tls: mail.tls } : {})
     };
-
-    if (config?.mail?.secure) {
-        mailOptions.secure = true;
-        mailOptions.ignoreTLS = false;
-        mailOptions.requireTLS = true;
-        mailOptions.opportunisticTLS = true;
-        mailOptions.tls = { ciphers: 'SSLv3' };
+    if (mail.type) {
+        options.service = mail.type;
     }
-
-    if (
-        !mailOptions?.host ||
-        !mailOptions?.auth?.user ||
-        !(mailOptions?.auth as unknown as SMTPConnection.AuthenticationTypeLogin)?.pass
-    ) {
-        console.error('SMTP not configured');
-        throw { message: 'SMTP not configured' };
-    }
-
-    const mailTransport = createTransport(mailOptions);
-    return mailTransport;
+    return options;
 };
 
+export const getMailTransport = (config: Partial<ConfigInterface>): Transporter<SMTPTransport.SentMessageInfo> => {
+    return createTransport(getTransportOptions(config));
+};
+
+/**
+ * Renders the template with `options.data` and sends it. The subject and the text get the name of the app; `from`
+ * defaults to the app with the SMTP account and `to` to the admin email.
+ */
 export const sendMail = async (
-    options?: Partial<Mail.Options> | any,
+    options: SendMailOptionsInterface = {},
     config?: Partial<ConfigInterface>
-): Promise<string> => {
-    config = getConfig(config);
+): Promise<SendMailResultInterface> => {
+    const fullConfig = getConfig(config);
+    const { data, ...message } = options;
+    const title = message.subject || data?.title;
 
-    // render template
-    const template = await renderMailTemplate(options?.data, config).catch((error) => {
-        console.error('Error on render template', options?.data);
-        throw error;
-    });
+    const transport = getMailTransport(fullConfig);
+    const html = await renderMailTemplate(data, fullConfig);
 
-    const mailTransport = getMailTransport(config);
-    const mailOptions: Mail.Options = {
-        from: `${config.app.name} <${config.mail?.email}>`,
-        to: config.admin?.email,
+    try {
+        const info = await transport.sendMail({
+            from: { name: fullConfig.app.name ?? '', address: fullConfig.mail.email },
+            to: fullConfig.admin?.email ?? undefined,
 
-        ...options,
+            ...message,
 
-        subject: `${options?.subject || options?.data?.title} | ${config?.app?.name} `,
-        text: `${config?.app?.name} | ${options?.text || options?.subject || options?.data?.title}`,
-
-        html: template
-    };
-
-    console.log('Send email by nodemailer to ' + mailOptions.to);
-    await mailTransport.sendMail(mailOptions).catch((error) => {
-        console.error('Error on send nodemail', error);
-        throw error;
-    });
-
-    return template;
+            subject: [title, fullConfig.app.name].filter(Boolean).join(' | '),
+            text: [fullConfig.app.name, message.text || title].filter(Boolean).join(' | '),
+            html
+        });
+        return { html, info };
+    } finally {
+        transport.close();
+    }
 };
