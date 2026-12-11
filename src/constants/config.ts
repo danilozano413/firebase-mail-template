@@ -12,20 +12,23 @@ const Profile: Required<ProfileInterface> = {
 
 export const AppConfig: Required<AppConfigInterface> = {
     color: null,
-    ...Object.assign({}, Profile)
+    ...structuredClone(Profile)
 };
 
+/** Every key of the config (null when empty). Never modified: `getConfig` returns a copy. */
 export const Config: Required<ConfigInterface> = {
     mail: {
         email: null,
         host: null,
         password: null,
         port: null,
+        secure: null,
+        requireTLS: null,
         type: null
     },
     app: AppConfig,
-    admin: Object.assign({}, Profile),
-    company: Object.assign({}, Profile),
+    admin: structuredClone(Profile),
+    company: structuredClone(Profile),
     template: {
         path: null,
         mail: null

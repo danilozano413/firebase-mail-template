@@ -1,29 +1,17 @@
 {
     "compilerOptions": {
-        "module": "commonjs",
+        "module": "node16",
+        "moduleResolution": "node16",
+        "esModuleInterop": true,
+        "target": "es2022",
+        "lib": ["es2022"],
+        "types": ["node"],
+        "strict": true,
+        "strictNullChecks": false,
         "noImplicitReturns": true,
         "noUnusedLocals": true,
-        "outDir": "lib",
-        "sourceMap": true,
-        "strict": true,
-        "target": "es2017",
-        "strictNullChecks": false,
-        // Tells TypeScript to read JS files, as
-        // normally they are ignored as source files
-        "allowJs": true,
-        // Generate d.ts files
-        "declaration": true,
-        // Types should go into this directory.
-        // Removing this would place the .d.ts files
-        // next to the .js files
-        // "outDir": "dist",
-        // go to js file when using IDE functions like
-        // "Go to Definition" in VSCode
-        "declarationMap": true
+        "skipLibCheck": true,
+        "sourceMap": true
     },
-    "compileOnSave": true,
-    "include": ["src", "src/assets/**/*"],
-    "exclude": [],
-    "strictNullChecks": false,
-    "hooks": ["copy-files"]
+    "include": ["src", "test"]
 }

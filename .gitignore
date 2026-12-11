@@ -106,3 +106,8 @@ dist
 
 # builds
 *.tgz
+
+# build output
+lib/
+test-lib/
+.DS_Store
