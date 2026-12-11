@@ -3,7 +3,7 @@
 Sends HTML emails rendered with Twig templates through any SMTP server (nodemailer), with a config meant for
 Firebase Cloud Functions (parameters and secrets as environment variables).
 
-Needs Node 22 or later. Cloud Functions block outgoing connections on port 25: use 465 or 587.
+Needs Node 22.23 or later. Cloud Functions block outgoing connections on port 25: use 465 or 587.
 
 ```ts
 import { sendMail } from 'firebase-mail-template';
@@ -56,4 +56,4 @@ with `requireTLS: false` (no TLS) or `tls: { rejectUnauthorized: false }` (self-
 - The default `type` (`'SMPT'`) is gone; set `type` only for a well-known service.
 - Config errors throw `MailConfigError` (an `Error`) instead of a plain object.
 - `getConfig` no longer changes the shared defaults between calls.
-- Node 22 or later (Twig 3, nodemailer 10).
+- Node 22.23 or later (Twig 3, nodemailer 10).
